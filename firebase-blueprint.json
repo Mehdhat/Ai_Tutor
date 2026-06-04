@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile containing metadata",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The unique user ID" },
+        "studentName": { "type": "string", "description": "The current student's name" },
+        "studentAge": { "type": "string", "description": "The current student's age" },
+        "studentLevel": { "type": "string", "description": "The default academic tier or skill level" },
+        "studentGoal": { "type": "string", "description": "The default learning targets" },
+        "email": { "type": "string", "description": "The authenticated user's email address" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp of creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Timestamp of last modification" }
+      },
+      "required": ["userId", "email", "createdAt", "updatedAt"]
+    },
+    "TutorSession": {
+      "title": "TutorSession",
+      "description": "An interactive tutoring course or concept session",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string", "description": "The unique session ID" },
+        "userId": { "type": "string", "description": "Owner of the session" },
+        "subject": { "type": "string", "description": "Course name combined with topic focus" },
+        "studentName": { "type": "string", "description": "Name of student" },
+        "studentAge": { "type": "string", "description": "Age of student" },
+        "topicName": { "type": "string", "description": "Core educational topic focused on" },
+        "level": { "type": "string", "description": "Academic skill level tier" },
+        "goals": { "type": "string", "description": "Education course targets" },
+        "status": { "type": "string", "enum": ["setup", "chatting"], "description": "Session active state" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp when session was initialized" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Timestamp when session was updated" }
+      },
+      "required": ["sessionId", "userId", "subject", "studentName", "studentAge", "topicName", "level", "goals", "status", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "An individual chat message in the tutoring session dialog",
+      "type": "object",
+      "properties": {
+        "messageId": { "type": "string", "description": "The unique message ID" },
+        "role": { "type": "string", "enum": ["user", "assistant"], "description": "Sender of the dialog slice" },
+        "content": { "type": "string", "description": "Body message text in markdown and lateX formatting" },
+        "timestamp": { "type": "string", "format": "date-time", "description": "Timestamp when message was saved" }
+      },
+      "required": ["messageId", "role", "content", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User preferences and metadata profile"
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": "TutorSession",
+      "description": "User sessions tracking adaptive learning pathways"
+    },
+    "/users/{userId}/sessions/{sessionId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Individual dialogue chat history messages"
+    }
+  }
+}

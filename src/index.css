@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-serif: "Playfair Display", serif;
+  
+  --color-indigo-50: #FAF5FF;
+  --color-indigo-100: #F3E8FF;
+  --color-indigo-200: #E9D5FF;
+  --color-indigo-300: #D8B4FE;
+  --color-indigo-400: #C084FC;
+  --color-indigo-500: #A855F7;
+  --color-indigo-600: #8B5CF6;
+  --color-indigo-700: #7C3AED;
+  --color-indigo-800: #6D28D9;
+  --color-indigo-900: #581C87;
+  --color-indigo-950: #3B0764;
+  
+  --color-brand-primary: #8B5CF6; /* Lavender Violet 500 */
+  --color-brand-secondary: #059669; /* Emerald 600 */
+}
+
+/* Custom scrollbar and typing indicators to keep things look exceptionally sleek */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Slide and Fade Entrance Animations */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+@keyframes pulseBorder {
+  0%, 100% { border-color: rgba(79, 70, 229, 0.2); }
+  50% { border-color: rgba(79, 70, 229, 0.6); }
+}
+
+.animate-border-pulse {
+  animation: pulseBorder 2s infinite ease-in-out;
+}
+

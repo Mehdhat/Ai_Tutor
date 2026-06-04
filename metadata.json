@@ -1,0 +1,6 @@
+{
+  "name": "AI Dost",
+  "description": "An interactive AI tutor that teaches any subject at any level using step-by-step reasoning, simple analogies, and adaptive learning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
